@@ -1,15 +1,17 @@
 import os
 import psycopg2
 import boto3
+import json
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 def lambda_handler(event, context):
 	secret_name = os.environ['DB_SECRET_NAME']
-	region_name = os.environ['AWS_REGION']
+	region_name = os.environ['MY_AWS_REGION']
 	session = boto3.session.Session()
 	client = session.client(service_name='secretsmanager', region_name=region_name)
 	secret_value = client.get_secret_value(SecretId=secret_name)
-	secret = eval(secret_value['SecretString'])
+	#secret = eval(secret_value['SecretString'])
+	secret = json.loads(secret_value['SecretString'])
 	conn = psycopg2.connect(host=secret['host'],port=secret['port'],database=secret['dbname'],user=secret['username'],password=secret['password'])
 	sql = """
 SELECT
