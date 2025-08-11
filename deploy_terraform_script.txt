@@ -1,0 +1,3 @@
+terraform plan -var-file="D:\Sanjai\AWS\terraform\schedule_pg_script\.tfvars" -out=tfplan
+
+terraform destroy -var-file="D:\Sanjai\AWS\terraform\schedule_pg_script\.tfvars" 
